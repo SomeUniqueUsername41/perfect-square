@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Perfect Square Proximity Comparer</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+    }
+    .container {
+      max-width: 400px;
+      margin: 0 auto;
+      padding: 20px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    label {
+      display: block;
+      margin-bottom: 5px;
+    }
+    input[type="text"] {
+      width: calc(100% - 24px); /* Adjust width to fit container */
+      padding: 12px;
+      margin-bottom: 10px;
+      border: 1px solid #ccc;
+      border-radius: 3px;
+    }
+    .result {
+      margin-top: 20px;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 3px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Perfect Square Proximity Comparer</h2>
+    <label for="base-number">Enter a Number:</label>
+    <input type="text" id="base-number" placeholder="Enter a number">
+    <div class="result" id="result"></div>
+  </div>
+
+  <script>
+    function compareNumbers() {
+      var baseNumber = parseFloat(document.getElementById('base-number').value.replace(/,/g, ''));
+
+      if (isNaN(baseNumber)) {
+        document.getElementById('result').innerText = "Please enter a valid number.";
+        return;
+      }
+
+      var lowerSquare = Math.floor(Math.sqrt(baseNumber));
+      var upperSquare = Math.ceil(Math.sqrt(baseNumber));
+
+      var lowerSquareValue = lowerSquare * lowerSquare;
+      var upperSquareValue = upperSquare * upperSquare;
+
+      if (baseNumber === lowerSquareValue) {
+        document.getElementById('result').innerText = numberWithCommas(baseNumber) + " is a perfect square";
+      } else {
+        var differenceToLower = Math.abs(baseNumber - lowerSquareValue);
+        var differenceToUpper = Math.abs(baseNumber - upperSquareValue);
+
+        if (differenceToLower < differenceToUpper) {
+          document.getElementById('result').innerText = numberWithCommas(baseNumber) + " is closer to " + numberWithCommas(lowerSquareValue) + " than to " + numberWithCommas(upperSquareValue);
+        } else {
+          document.getElementById('result').innerText = numberWithCommas(baseNumber) + " is closer to " + numberWithCommas(upperSquareValue) + " than to " + numberWithCommas(lowerSquareValue);
+        }
+      }
+    }
+
+    // Format number with commas
+    function numberWithCommas(x) {
+      return x.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    }
+
+    // Automatically compare numbers when they are changed
+    document.getElementById('base-number').addEventListener('input', compareNumbers);
+  </script>
+</body>
+</html>
